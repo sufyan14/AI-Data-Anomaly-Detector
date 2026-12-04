@@ -1,0 +1,28 @@
+key,anomaly_type,note
+North|2026-09-10,ts_drop,No orders recorded (simulated data feed outage)
+North|2026-09-11,ts_drop,No orders recorded (simulated data feed outage)
+North|2026-09-12,ts_drop,No orders recorded (simulated data feed outage)
+West|2026-08-20,ts_spike,70 extra orders in one day
+ORD-109016,negative_units,Units entered as negative
+ORD-111273,negative_units,Units entered as negative
+ORD-106107,revenue_mismatch,Revenue keyed with an extra zero
+ORD-107128,revenue_mismatch,Revenue keyed with an extra zero
+ORD-111304,unknown_product,product_id P099 not in the product list
+ORD-105454,unknown_product,product_id P0O7 not in the product list
+ORD-109464,invalid_discount,Discount of 125%
+ORD-117352,future_date,Year typed as 2062 instead of 2026
+ORD-104407,price_outlier,Unit price x0.1 (decimal slip / wrong price)
+ORD-102752,price_outlier,Unit price x0.1 (decimal slip / wrong price)
+ORD-106100,price_outlier,Unit price x3.5 (decimal slip / wrong price)
+ORD-101219,units_outlier,Bulk quantity far above normal
+ORD-106666,units_outlier,Bulk quantity far above normal
+ORD-112202,units_outlier,Bulk quantity far above normal
+ORD-106228,multivariate,35% discount + 4 units on Electronics -> negative margin
+ORD-100092,multivariate,35% discount + 4 units on Electronics -> negative margin
+ORD-111237,multivariate,35% discount + 4 units on Electronics -> negative margin
+ORD-101810,duplicate_order,Exact duplicate row
+ORD-107001,duplicate_order,Exact duplicate row
+ORD-111520,duplicate_order,"Same order_id, different units"
+ORD-112810,malformed_row,units typed as text
+ORD-105828,malformed_row,order_date blank
+ORD-104449,malformed_row,product_id blank

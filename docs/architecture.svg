@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1022"/><stop offset="1" stop-color="#140B2A"/>
+    </linearGradient>
+    <linearGradient id="ai" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7C86A8"/>
+    </marker>
+  </defs>
+  <rect width="980" height="440" rx="18" fill="url(#bg)"/>
+  <text x="32" y="44" fill="#E6E9F5" font-size="20" font-weight="700">Anomaly Sentinel: architecture</text>
+  <text x="32" y="66" fill="#7C86A8" font-size="13">Statistics find the anomalies. Any AI model explains them and decides who to tell.</text>
+
+  <rect x="32" y="100" width="190" height="200" rx="14" fill="#10152A" stroke="#22D3EE" stroke-opacity=".5"/>
+  <text x="50" y="128" fill="#22D3EE" font-size="12" font-weight="700">1 · INGESTION</text>
+  <text x="50" y="154" fill="#E6E9F5" font-size="14" font-weight="600">Any CSV / XLS / XLSX</text>
+  <text x="50" y="178" fill="#AEB6D3" font-size="12">delimiter + sheet detection</text>
+  <text x="50" y="198" fill="#AEB6D3" font-size="12">column roles inferred:</text>
+  <text x="50" y="218" fill="#AEB6D3" font-size="12">ID · date · numeric ·</text>
+  <text x="50" y="238" fill="#AEB6D3" font-size="12">category · text</text>
+  <text x="50" y="262" fill="#7C86A8" font-size="11">no required columns</text>
+
+  <rect x="262" y="100" width="230" height="200" rx="14" fill="#10152A" stroke="#F5C542" stroke-opacity=".5"/>
+  <text x="280" y="128" fill="#F5C542" font-size="12" font-weight="700">2 · DETECTION (deterministic)</text>
+  <text x="280" y="156" fill="#E6E9F5" font-size="13" font-weight="600">Rules</text>
+  <text x="280" y="174" fill="#AEB6D3" font-size="12">blanks, duplicates, negatives, typos</text>
+  <text x="280" y="200" fill="#E6E9F5" font-size="13" font-weight="600">Statistics + ML</text>
+  <text x="280" y="218" fill="#AEB6D3" font-size="12">robust z · column pairs · Isolation Forest</text>
+  <text x="280" y="244" fill="#E6E9F5" font-size="13" font-weight="600">Time series (if dated)</text>
+  <text x="280" y="262" fill="#AEB6D3" font-size="12">weekday-adjusted rolling robust z</text>
+
+  <rect x="262" y="320" width="230" height="84" rx="12" fill="#0B1022" stroke="#3A4266" stroke-dasharray="4 4"/>
+  <text x="280" y="346" fill="#E6E9F5" font-size="12" font-weight="600">anomalies.csv</text>
+  <text x="280" y="366" fill="#E6E9F5" font-size="12" font-weight="600">summary_metrics.json</text>
+  <text x="280" y="386" fill="#E6E9F5" font-size="12" font-weight="600">dataset.pkl (row lookup)</text>
+
+  <rect x="532" y="100" width="230" height="200" rx="14" fill="#10152A" stroke="url(#ai)" stroke-width="2"/>
+  <text x="550" y="128" fill="#A78BFA" font-size="12" font-weight="700">3 · AI AGENT (any LLM)</text>
+  <text x="550" y="152" fill="#E6E9F5" font-size="13" font-weight="600">Hand-written tool loop</text>
+  <text x="550" y="174" fill="#AEB6D3" font-size="12">get_dataset_overview · list_anomalies</text>
+  <text x="550" y="194" fill="#AEB6D3" font-size="12">get_rows · get_column_summary</text>
+  <text x="550" y="214" fill="#AEB6D3" font-size="12">get_routing_rules</text>
+  <text x="550" y="234" fill="#AEB6D3" font-size="12">send_email (guarded) · submit_report</text>
+  <text x="550" y="262" fill="#7C86A8" font-size="11">free · free-key · paid · local · custom</text>
+  <text x="550" y="280" fill="#7C86A8" font-size="11">offline template if no model is reachable</text>
+
+  <rect x="802" y="100" width="146" height="94" rx="14" fill="#10152A" stroke="#FF8A3D" stroke-opacity=".6"/>
+  <text x="818" y="128" fill="#FF8A3D" font-size="12" font-weight="700">4 · ALERTS</text>
+  <text x="818" y="152" fill="#E6E9F5" font-size="13" font-weight="600">Email</text>
+  <text x="818" y="172" fill="#AEB6D3" font-size="12">report sent by email</text>
+
+  <rect x="802" y="206" width="146" height="94" rx="14" fill="#10152A" stroke="#3DDC97" stroke-opacity=".6"/>
+  <text x="818" y="234" fill="#3DDC97" font-size="12" font-weight="700">5 · DASHBOARD</text>
+  <text x="818" y="258" fill="#E6E9F5" font-size="13" font-weight="600">Streamlit</text>
+  <text x="818" y="278" fill="#AEB6D3" font-size="12">briefing · trace · inbox</text>
+
+  <rect x="532" y="320" width="416" height="84" rx="12" fill="#0B1022" stroke="#3A4266" stroke-dasharray="4 4"/>
+  <text x="550" y="346" fill="#E6E9F5" font-size="12" font-weight="600">llm.py: one adapter, many providers</text>
+  <text x="550" y="366" fill="#AEB6D3" font-size="12">OpenAI format: OpenAI, Gemini, Groq, OpenRouter, Mistral, DeepSeek, Ollama</text>
+  <text x="550" y="386" fill="#AEB6D3" font-size="12">Anthropic format: Claude · plus any OpenAI-compatible base URL</text>
+
+  <line x1="222" y1="200" x2="258" y2="200" stroke="#7C86A8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="377" y1="300" x2="377" y2="316" stroke="#7C86A8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M492 362 C 512 362, 512 220, 528 210" fill="none" stroke="#7C86A8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="647" y1="316" x2="647" y2="304" stroke="#7C86A8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="762" y1="160" x2="798" y2="150" stroke="#7C86A8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="762" y1="240" x2="798" y2="250" stroke="#7C86A8" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

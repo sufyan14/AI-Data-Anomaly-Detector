@@ -1,0 +1,26 @@
+{
+  "severity_threshold": "high",
+  "max_emails_per_run": 3,
+  "from_address": "anomaly-sentinel@example.com",
+  "always_cc": ["analytics-lead@example.com"],
+  "teams": {
+    "data_quality": {
+      "name": "Data Quality / Data Engineering",
+      "email": "data-team@example.com",
+      "owns": ["missing_value", "unreadable_value", "duplicate_row", "duplicate_id", "future_date", "rare_category"],
+      "why": "Owns how the data is collected and loaded: blanks, typos, duplicates, bad dates and unknown codes usually start here."
+    },
+    "analytics": {
+      "name": "Analytics / Business Owners",
+      "email": "analytics@example.com",
+      "owns": ["value_outlier", "broken_relationship", "multivariate_outlier", "negative_value"],
+      "why": "Owns what the numbers mean: extreme values and rows whose columns contradict each other can distort reports."
+    },
+    "operations": {
+      "name": "Operations",
+      "email": "ops@example.com",
+      "owns": ["volume_spike", "volume_drop"],
+      "why": "Owns day-to-day activity: sudden surges or silent days usually mean an event, an outage or a broken feed."
+    }
+  }
+}

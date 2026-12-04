@@ -1,0 +1,11 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+outbox/
+uploads/
+output/agent_report.json
+.claude/
+runs/
+output/
+# old duplicate copy of the project
+anomaly-sentinel/
